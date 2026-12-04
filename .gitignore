@@ -1,0 +1,12 @@
+# Build output (build.ps1)
+dist/
+
+# Personal day plan written by a local scheduled job; never commit it.
+# Without the file the importer does nothing.
+import/todos.json
+
+# Local tooling
+.claude/
+.wrangler/
+node_modules/
+*.pem

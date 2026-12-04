@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Fokus</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/popup.css" />
+</head>
+<body>
+  <section class="block" id="focusBlock">
+    <div class="block__head">
+      <span class="title"><span id="focusIcon" data-icon="shield" data-size="18"></span> Mode Fokus</span>
+      <span class="state" id="focusState">Nonaktif</span>
+    </div>
+    <div id="focusControls"></div>
+  </section>
+
+  <section class="block">
+    <div class="block__head">
+      <span class="title"><span data-icon="list" data-size="18"></span> To-do</span>
+      <a class="text-btn" href="newtab.html" target="_blank" id="openTab">Buka dashboard</a>
+    </div>
+    <ul class="todos" id="todos"></ul>
+    <form id="todoForm">
+      <input class="field" id="todoInput" placeholder="Tambah tugas — mis. Telepon klien @15:00" maxlength="200" autocomplete="off" />
+    </form>
+  </section>
+
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

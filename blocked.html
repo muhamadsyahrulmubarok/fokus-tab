@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetap fokus</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/blocked.css" />
+</head>
+<body>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main class="card">
+    <span class="shield" data-icon="shield-on" data-size="34"></span>
+    <h1 id="title">Tetap fokus.</h1>
+    <p class="lead" id="lead">Situs ini sedang diblokir selama sesi fokus.</p>
+    <p class="timer" id="timer" hidden></p>
+    <div class="goal" id="goal" hidden>
+      <span class="eyebrow">Fokus hari ini</span>
+      <p id="goalText"></p>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" id="newTab">Kembali ke tab baru</button>
+      <button class="btn" id="continue" hidden>Lanjut ke situs</button>
+    </div>
+    <button class="text-btn" id="stop">Akhiri sesi fokus</button>
+  </main>
+
+  <script type="module" src="js/blocked.js"></script>
+</body>
+</html>

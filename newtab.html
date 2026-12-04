@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tab Baru</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/newtab.css" />
+</head>
+<body class="is-booting">
+  <div id="bg" class="bg" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <!-- Top corners -->
+  <header class="corner corner--tl">
+    <div class="widget" data-widget="agenda">
+      <button class="chip" id="agendaBtn" data-panel="agenda" aria-expanded="false">
+        <span class="chip__icon" data-icon="calendar"></span>
+        <span id="agendaSummary">Agenda</span>
+      </button>
+      <section class="panel panel--tl" id="panel-agenda" hidden>
+        <div class="panel__head">
+          <h2>Agenda</h2>
+          <div class="panel__actions">
+            <button class="icon-btn" id="agendaRefresh" title="Segarkan"><span data-icon="refresh"></span></button>
+          </div>
+        </div>
+        <div class="panel__body" id="agendaList"></div>
+        <p class="panel__foot" id="agendaFoot"></p>
+      </section>
+    </div>
+  </header>
+
+  <header class="corner corner--tr">
+    <div class="widget" data-widget="weather">
+      <button class="chip chip--weather" id="weatherBtn" data-panel="weather" aria-expanded="false">
+        <span class="chip__icon" id="weatherIcon" data-icon="cloud"></span>
+        <span class="weather-temp" id="weatherTemp">--°</span>
+        <span class="weather-loc" id="weatherLoc">Memuat cuaca…</span>
+      </button>
+      <section class="panel panel--tr" id="panel-weather" hidden>
+        <div id="weatherDetail"></div>
+      </section>
+    </div>
+  </header>
+
+  <!-- Center -->
+  <main class="center">
+    <time id="clock" class="clock">--.--</time>
+    <h1 id="greeting" class="greeting"></h1>
+
+    <section class="daily-focus" data-widget="dailyFocus" id="dailyFocus">
+      <form id="dailyFocusForm" class="daily-focus__ask">
+        <label for="dailyFocusInput">Apa fokus utamamu hari ini?</label>
+        <input id="dailyFocusInput" maxlength="120" autocomplete="off" />
+      </form>
+      <div id="dailyFocusShow" class="daily-focus__show" hidden>
+        <span class="eyebrow">Hari ini</span>
+        <div class="daily-focus__row">
+          <button class="check" id="dailyFocusCheck" role="checkbox" aria-checked="false" aria-label="Tandai selesai"></button>
+          <span id="dailyFocusText" class="daily-focus__text"></span>
+          <button class="icon-btn icon-btn--ghost" id="dailyFocusClear" title="Hapus fokus"><span data-icon="x"></span></button>
+        </div>
+        <p class="daily-focus__praise" id="dailyFocusPraise" hidden>Mantap. Satu hal penting sudah beres.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom -->
+  <footer class="corner corner--bl">
+    <div class="widget">
+      <button class="icon-btn icon-btn--lg" id="settingsBtn" title="Pengaturan"><span data-icon="settings"></span></button>
+    </div>
+    <div class="widget">
+      <button class="chip" id="focusBtn" data-panel="focus" aria-expanded="false">
+        <span class="chip__icon" id="focusBtnIcon" data-icon="shield"></span>
+        <span id="focusBtnLabel">Mode Fokus</span>
+      </button>
+      <section class="panel panel--bl" id="panel-focus" hidden>
+        <div class="panel__head"><h2>Mode Fokus</h2></div>
+        <div class="panel__body" id="focusBody"></div>
+      </section>
+    </div>
+    <div class="credit" id="credit"></div>
+  </footer>
+
+  <footer class="quote" data-widget="quote" id="quote"></footer>
+
+  <footer class="corner corner--br">
+    <div class="widget" data-widget="todo">
+      <button class="chip" id="todoBtn" data-panel="todo" aria-expanded="false">
+        <span class="chip__icon" data-icon="list"></span>
+        <span>To-do</span>
+        <span class="badge" id="todoBadge" hidden></span>
+      </button>
+      <section class="panel panel--br panel--todo" id="panel-todo" hidden>
+        <div class="panel__head">
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-filter="active" role="tab">Aktif <span id="countActive"></span></button>
+            <button class="tab" data-filter="done" role="tab">Selesai <span id="countDone"></span></button>
+          </div>
+          <div class="panel__actions">
+            <button class="text-btn" id="clearDone" hidden>Bersihkan</button>
+            <button class="text-btn" id="clearAll" hidden>Hapus semua</button>
+          </div>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <form id="todoForm" class="todo-form">
+          <input id="todoInput" placeholder="Tambah tugas baru" maxlength="200" autocomplete="off" />
+        </form>
+      </section>
+    </div>
+  </footer>
+
+  <!-- Settings -->
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal__head">
+        <h2 id="settingsTitle">Pengaturan</h2>
+        <button class="icon-btn" id="settingsClose" title="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal__body" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <!-- First run -->
+  <div class="onboard" id="onboard" hidden>
+    <form id="onboardForm">
+      <label for="onboardName">Halo, siapa namamu?</label>
+      <input id="onboardName" maxlength="40" autocomplete="off" />
+      <p>Tekan Enter untuk lanjut</p>
+    </form>
+  </div>
+
+  <script type="module" src="js/newtab/main.js"></script>
+</body>
+</html>

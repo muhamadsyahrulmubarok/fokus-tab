@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Fokus App — Dashboard Tab Baru",
+  "short_name": "Fokus",
+  "version": "1.0.0",
+  "description": "Tab baru yang tenang: jam, fokus harian, to-do dengan pengingat, cuaca, agenda kalender, dan mode fokus untuk memblokir media sosial.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fokus",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "declarativeNetRequest",
+    "identity",
+    "tabs",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://fokus.bytara.web.id/*",
+    "https://images.unsplash.com/*",
+    "https://www.googleapis.com/*",
+    "https://oauth2.googleapis.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.bigdatacloud.net/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "css/*",
+        "js/*",
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
