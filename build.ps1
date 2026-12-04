@@ -36,7 +36,7 @@ $extensionId = -join ($sha[0..15] | ForEach-Object { '{0:x2}' -f $_ } | ForEach-
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("fokus-build-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-  foreach ($item in 'newtab.html', 'popup.html', 'blocked.html', 'background.js', 'css', 'js', 'icons') {
+  foreach ($item in 'newtab.html', 'popup.html', 'blocked.html', 'background.js', 'css', 'js', 'icons', 'LICENSE') {
     Copy-Item -Path (Join-Path $root $item) -Destination $stage -Recurse
   }
 

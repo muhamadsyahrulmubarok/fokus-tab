@@ -122,3 +122,7 @@ fokus-tab/
 ## Privasi
 
 Semua data (to-do, pengaturan, cache) disimpan lokal di `chrome.storage.local`. Permintaan jaringan hanya ke: Open-Meteo (cuaca), BigDataCloud (nama kota dari koordinat/IP), server Fokus App `fokus.bytara.web.id` untuk foto latar Unsplash (gambarnya diunduh dari images.unsplash.com), Google dan server login Fokus `fokus.bytara.web.id` (jika kalender Google dihubungkan; server hanya menukar token dan tidak menyimpan apa pun), dan URL iCal yang kamu masukkan.
+
+## Lisensi
+
+[MIT](LICENSE). Bebas dipakai, diubah, dan dibagikan ulang selama catatan hak cipta dan lisensinya tetap disertakan. Foto latar tetap milik fotografernya masing-masing di Unsplash dan tunduk pada [Lisensi Unsplash](https://unsplash.com/license).
